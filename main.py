@@ -45,7 +45,6 @@ def set_pixel(x, y, r, g, b):
 def draw_rect(x0, y0, x1, y1, color):
     x0, x1 = max(0, min(W, int(x0))), max(0, min(W, int(x1)))
     y0, y1 = max(0, min(H, int(y0))), max(0, min(H, int(y1)))
-    r, g, b = color
     for y in range(y0, y1):
         row_start = (y * W + x0) * 3
         length = (x1 - x0) * 3
@@ -146,7 +145,6 @@ for y in range(VW_CY - VW_R, VW_CY + VW_R):
     for x in range(VW_CX - VW_R, VW_CX + VW_R):
         dx, dy = x - VW_CX, y - VW_CY
         if dx*dx + dy*dy <= VW_R*VW_R:
-            # Diagonal light sweep
             if -80 < (dx - dy) < -20 and dy < -50:
                 r, g, b = buf[(y*W + x)*3:(y*W + x)*3+3]
                 set_pixel(x, y, min(255, r+50), min(255, g+50), min(255, b+60))
@@ -169,7 +167,7 @@ for rx_pos in [150, 512, 874]:
 
 # Viewport Heavy Steel Bezel Rim (Outer)
 ink_circle(VW_CX, VW_CY, VW_R + 25, C_WINDOW_RIM)
-ink_circle(VW_CX, VW_CY, VW_R, C_SPACE) # clear inner
+ink_circle(VW_CX, VW_CY, VW_R, C_SPACE)
 
 # Re-draw earth inside clean viewport radius
 draw_circle(VW_CX, VW_CY, VW_R - 5, C_EARTH_OCEAN)
@@ -180,113 +178,20 @@ for _ in range(12):
     draw_circle(ex, ey, er, C_EARTH_CLOUD)
 
 # 4. Hero Corgi Astronaut (Floating at joyful tilt around cx=460, cy=500)
-# Spacesuit Body (Chunky white & orange)
 ink_ellipse(460, 520, 130, 150, C_SUIT_WHITE)
 draw_ellipse(460, 530, 100, 120, C_SUIT_ORANGE)
-draw_ellipse(460, 510, 80, 95, C_SUIT_WHITE) # chest plate
+draw_ellipse(460, 510, 80, 95, C_SUIT_WHITE)
 
 # Suit collar ring
 ink_ellipse(460, 410, 85, 35, C_SUIT_GRAY)
 
 # Corgi Head & Ears
 CORGI_HX, CORGI_HY = 450, 340
-# Big Perky Ears
 ink_ellipse(CORGI_HX - 65, CORGI_HY - 85, 30, 60, C_CORGI_DARK)
 draw_ellipse(CORGI_HX - 65, CORGI_HY - 85, 16, 42, C_CORGI_PINK)
 
 ink_ellipse(CORGI_HX + 65, CORGI_HY - 85, 30, 60, C_CORGI_DARK)
 draw_ellipse(CORGI_HX + 65, CORGI_HY - 85, 16, 42, C_CORGI_PINK)
 
-# Head Base (Orange & White blaze)
 ink_ellipse(CORGI_HX, CORGI_HY, 85, 75, C_CORGI_ORANGE)
-draw_ellipse(CORGI_HX, CORGI_HY + 10, 55, 50, C_CORGI_WHITE) # white face mask
-
-# Cheerful Eyes (Sparkling & Expressive)
-draw_circle(CORGI_HX - 30, CORGI_HY - 5, 12, C_INK)
-draw_circle(CORGI_HX + 30, CORGI_HY - 5, 12, C_INK)
-draw_circle(CORGI_HX - 27, CORGI_HY - 8, 4, (255, 255, 255)) # catchlight
-draw_circle(CORGI_HX + 33, CORGI_HY - 8, 4, (255, 255, 255))
-
-# Snout & Happy Grinning Mouth
-draw_ellipse(CORGI_HX, CORGI_HY + 25, 24, 18, C_CORGI_WHITE)
-draw_circle(CORGI_HX, CORGI_HY + 20, 7, C_INK) # nose
-# Open panting grin
-draw_ellipse(CORGI_HX, CORGI_HY + 42, 18, 12, C_INK)
-draw_ellipse(CORGI_HX, CORGI_HY + 45, 10, 7, C_CORGI_PINK) # tongue
-
-# Retracted Bubble Helmet Glass Rim around head
-ink_circle(CORGI_HX, CORGI_HY, 110, C_VISOR)
-draw_circle(CORGI_HX, CORGI_HY, 98, (0, 0, 0)) # hollow back so head shows
-
-# Re-draw head inside helmet correctly so it pops
-ink_ellipse(CORGI_HX - 65, CORGI_HY - 85, 30, 60, C_CORGI_DARK)
-draw_ellipse(CORGI_HX - 65, CORGI_HY - 85, 16, 42, C_CORGI_PINK)
-ink_ellipse(CORGI_HX + 65, CORGI_HY - 85, 30, 60, C_CORGI_DARK)
-draw_ellipse(CORGI_HX + 65, CORGI_HY - 85, 16, 42, C_CORGI_PINK)
-ink_ellipse(CORGI_HX, CORGI_HY, 85, 75, C_CORGI_ORANGE)
-draw_ellipse(CORGI_HX, CORGI_HY + 10, 55, 50, C_CORGI_WHITE)
-draw_circle(CORGI_HX - 30, CORGI_HY - 5, 12, C_INK)
-draw_circle(CORGI_HX + 30, CORGI_HY - 5, 12, C_INK)
-draw_circle(CORGI_HX - 27, CORGI_HY - 8, 4, (255, 255, 255))
-draw_circle(CORGI_HX + 33, CORGI_HY - 8, 4, (255, 255, 255))
-draw_ellipse(CORGI_HX, CORGI_HY + 25, 24, 18, C_CORGI_WHITE)
-draw_circle(CORGI_HX, CORGI_HY + 20, 7, C_INK)
-draw_ellipse(CORGI_HX, CORGI_HY + 42, 18, 12, C_INK)
-draw_ellipse(CORGI_HX, CORGI_HY + 45, 10, 7, C_CORGI_PINK)
-
-# 5. Zero-Gravity Ramen Gag (Cup at cx=620, cy=540)
-RAMEN_X, RAMEN_Y = 620, 540
-ink_ellipse(RAMEN_X, RAMEN_Y, 65, 75, C_RAMEN_RED)
-draw_ellipse(RAMEN_X, RAMEN_Y - 5, 60, 68, C_RAMEN_CREAM) # ramen broth surface
-# Branding stripe on cup
-draw_thick_line(RAMEN_X - 50, RAMEN_Y + 10, RAMEN_X + 50, RAMEN_Y + 25, 14, (255, 255, 255))
-
-# Floating Golden Wavy Noodles spilling out towards corgi
-for nx, ny in [(560, 490), (530, 470), (500, 450), (470, 440)]:
-    draw_thick_line(nx, ny, nx+30, ny+20, 10, C_NOODLE)
-
-# Main slurpable noodle ribbon lifted by chopsticks
-draw_thick_line(460, 430, 530, 480, 12, C_NOODLE)
-draw_thick_line(530, 480, 600, 520, 12, C_NOODLE)
-
-# Chopsticks held in paws
-draw_thick_line(410, 410, 540, 500, 8, C_CHOPSTICK)
-draw_thick_line(430, 400, 560, 510, 8, C_CHOPSTICK)
-
-# Floating zero-G garnishes & broth droplets
-# Cute pink Narutomaki fish cake with swirl
-ink_circle(700, 460, 22, C_CORGI_WHITE)
-draw_circle(700, 460, 12, C_NARUTO_PINK)
-
-# Soft-boiled egg half
-ink_circle(650, 630, 24, C_CORGI_WHITE)
-draw_circle(650, 630, 12, C_EGG_YOLK)
-
-# Scallion rings & broth droplets
-for sx, sy in [(580, 610), (710, 540), (510, 570), (670, 420)]:
-    draw_circle(sx, sy, 8, C_SCALLION)
-    draw_circle(sx+15, sy-20, 6, C_BROTH)
-    draw_circle(sx-25, sy+15, 5, C_BROTH)
-
-# Encode PNG
-def write_png(filename, width, height, rgb_data):
-    def chunk(tag, data):
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-    
-    raw = bytearray()
-    stride = width * 3
-    for y in range(height):
-        raw.append(0) # filter type 0
-        raw.extend(rgb_data[y * stride : (y + 1) * stride])
-    
-    compressed = zlib.compress(raw, 9)
-    
-    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", compressed) + chunk(b"IEND", b"")
-    
-    os.makedirs(os.path.dirname(filename) or ".", exist_ok=True)
-    with open(filename, "wb") as f:
-        f.write(png)
-
-write_png("/output/entry.png", W, H, buf)
-write_png("entry.png", W, H, buf)
+draw_ellipse(COR
